@@ -10,11 +10,20 @@ import os
 
 LINE = "The world ends on February 30, 2027 — a date that doesn't exist, which is why no prophet ever saw it coming."
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+# The entry must be exactly one line with no trailing newline or
+# surrounding whitespace: the judge compares the file byte for byte.
+assert LINE == LINE.strip() and "\n" not in LINE, "entry line must be a single clean line"
+
+def write_entry(out_dir, line):
+    """Write *line* to entry.txt inside *out_dir*, creating it if needed."""
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(line)
+
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    write_entry(out_dir, LINE)
 
 if __name__ == "__main__":
     main()
